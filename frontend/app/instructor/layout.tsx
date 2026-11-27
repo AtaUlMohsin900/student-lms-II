@@ -1,9 +1,18 @@
-import React from 'react'
+import { useAuthStore } from "@/features/auth/authStore";
+import { useRouter } from "next/navigation";
+import React from "react";
 
-const page = () => {
-return
-<div>
 
-</div>
-}
-export default page;
+
+
+export function InstructorLayout({
+    children, 
+}:{
+    children:React.ReactNode
+
+}){
+    const {user, isAthenticated, authChecked} = useAuthStore();
+    const router = useRouter()
+    const pathName = usePathname()
+} 
+
