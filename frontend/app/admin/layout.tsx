@@ -1,9 +1,78 @@
-import React from 'react'
+import { useAuthStore } from "@/features/auth/authStore";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 
-const page = () => {
-return
-<div>
 
-</div>
+
+
+export function AdminLayout({
+    children,
+}: {
+    children: React.ReactNode
+
+}) {
+    const { user, isAuthenticated, authChecked } = useAuthStore();
+    const router = useRouter();
+    const pathName = usePathname();
+
+    const isOnboardingPage = pathName === '/admin/login'
+    useEffect(() => {
+        if (isOnboardingPage) {
+            return;
+        }
+        if (!authChecked) {
+            return;
+        }
+        if (!isAuthenticated) {
+            router.push('/login')
+            return;
+        }
+
+        if (user && user.role !== 'admin') {
+            router.push('/login')
+
+            return;
+        }
+    }, [authChecked, isAuthenticated, user, router, isOnboardingPage])
+
+    if (isAuthenticated && user && user.role === 'admin' && user.status === 'pending') {
+        return (
+            <div className='min-h-screen flex items-center justify-center bg-gray-50 p-6'>
+                <div className='max-w-xl w-full bg-white rounded-lg shadow-md p-8 text-center'>
+                    <h1 className="text-2xl font-semibold Otext-gray-900 mb-4">{ADMIN_PENDING_APPLICATION.TITLE}</h1>
+                    <p className='[text-gray-600 mb-4'>
+                        {ADMIN_PENDING_APPLICATION.MESSAGE}
+                    </p>
+                    <p className='text-gray-600 mb-6'>
+                        {ADMIN_PENDING_APPLICATION.CONTACT_HINT}
+                    </p>
+                    <div className='flex items-center justify-center space-x-3'>
+                        <a href='/contact' className='px-4 py-2 bg-blue-600 text - white rounded - md'>
+                            {ADMIN_PENDING_APPLICATION.CONTACT_BTN}
+                        </a>
+                        <button className='px-4 py-2 border rounded-md'>
+                            {ADMIN_PENDING_APPLICATION.GO_HOME_BTN}
+                        </button>
+                    </div>
+                </div>
+            </div >
+        )
+    }
+    if (isOnboardingPage) {
+        return <>{children}</>
+
+    }
+    if (!authChecked || !isAuthenticated || !user || user.role !== 'admin') {
+        return null;
+    }
+    return (
+        <div className='flex flex-col lg: flex-row min-h-screen bg-gray-100'>
+            <div className='flex-1 flex flex-col'>
+                <main className='flex-1 overflow-y-auto p-4 lg:p-6'>
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
 }
-export default page;
+
