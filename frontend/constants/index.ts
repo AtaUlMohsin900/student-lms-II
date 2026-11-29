@@ -166,3 +166,19 @@ export const GLOBAL_CONSTANTS = {
         ADDRESS: '123 Learning Way, Education City',
     },
 };
+
+export const INSTRUCTOR_PENDING_APPLICATION = {
+    TITLE: 'Application Under Review',
+    MESSAGE: 'Thank you for applying to become an instructor! Your application is currently being reviewed by our team.',
+    CONTACT_HINT: 'This process typically takes 1-2 business days. If you have questions, please reach out.',
+    CONTACT_BTN: 'Contact Support',
+    GO_HOME_BTN: 'Go to Homepage',
+};
+
+export const ADMIN_PENDING_APPLICATION = {
+    TITLE: 'Admin Account Pending Approval',
+    MESSAGE: 'Your administrator account is currently pending verification and approval by a super admin.',
+    CONTACT_HINT: 'Please contact the system administrator if you require urgent access.',
+    CONTACT_BTN: 'Contact Support',
+    GO_HOME_BTN: 'Go to Homepage',
+};
