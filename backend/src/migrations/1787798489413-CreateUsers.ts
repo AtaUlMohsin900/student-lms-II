@@ -28,8 +28,8 @@ export class CreateUsers1787798489413 implements MigrationInterface {
                         length: '255',
                         isNullable: true,
                     },
-                    { name: 'role', type: 'users_role_enum', default: 'student' },
-                    { name: 'status', type: 'users_status_enum', default: 'pending' },
+                    { name: 'role', type: 'users_role_enum', default: "'student'" },
+                    { name: 'status', type: 'users_status_enum', default: "'pending'" },
                     {
                         name: 'profile_picture_url',
                         type: 'varchar',
