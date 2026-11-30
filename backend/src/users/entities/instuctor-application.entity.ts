@@ -42,14 +42,6 @@ export class InstructorApplicationEntity {
     @Column({ name: 'user_id', type: 'uuid' })
     userId!: string;
 
-    @Column({
-        name: 'password_hash',
-        type: 'varchar',
-        length: 255,
-        nullable: true
-    })
-    passwordHash!: string | null;
-
     @Column({ type: 'enum', enum: InstructorApplicationStatus, default: InstructorApplicationStatus.PENDING })
     status!: InstructorApplicationStatus;
 

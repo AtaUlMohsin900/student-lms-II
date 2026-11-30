@@ -17,8 +17,8 @@ function AuthCallbackContext() {
         const userStr = searchParams.get('user');
 
         if (!token || !userStr) {
-            toast.error('invalid callback, plaase try again')
-            router.push('/login')
+            toast.error('Invalid callback, please try again.');
+            router.push('/login');
             return;
         }
         try {
@@ -27,23 +27,22 @@ function AuthCallbackContext() {
             setToken(token);
             setAuthChecked(true);
             localStorage.setItem('token', token);
-            toast.success('Login successfully! Welcome back.')
+            toast.success('Login successfully! Welcome back.');
 
             if (user.role === 'instructor') {
                 router.push('/instructor/dashboard');
             } else if (user.role === 'student') {
-                router.push('/instructor/dashboard');
-            } else if (user.role === 'super_admin') {
+                router.push('/student/dashboard');
+            } else if (user.role === 'super_admin' || user.role === 'admin') {
                 router.push('/admin/dashboard');
             } else {
                 router.push('/');
             }
 
         } catch (error) {
-            console.error('Auth callback error:', error)
-            toast.error('failed to complete login. please try again')
-            router.replace('/login')
-
+            console.error('Auth callback error:', error);
+            toast.error('Failed to complete login. Please try again.');
+            router.replace('/login');
         }
     }, [searchParams, router, setUser, setToken, setAuthChecked]);
     return (

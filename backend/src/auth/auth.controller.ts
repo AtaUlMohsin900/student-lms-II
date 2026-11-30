@@ -57,7 +57,7 @@ export class AuthController {
       status: user.status,
       profilePictureUrl: user.profilePictureUrl,
       phone: user.phone,
-      dateOfBirth: user.dateOfBrith,
+      dateOfBirth: user.dateOfBirth,
       googleId: user.googleId,
       emailVerified: user.emailVerified,
       lastLogin: user.lastLogin,
