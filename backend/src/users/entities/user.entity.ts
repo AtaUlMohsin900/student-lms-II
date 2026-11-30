@@ -65,8 +65,15 @@ export class UserEntity {
     @Column({ type: 'varchar', length: 20, nullable: true })
     phone!: string | null;
 
-    @Column({ name: 'date_of_brith', type: 'date', nullable: true })
-    dateOfBrith!: string | null;
+    @Column({ name: 'date_of_birth', type: 'date', nullable: true })
+    dateOfBirth!: string | null;
+
+    get dateOfBrith(): string | null {
+        return this.dateOfBirth;
+    }
+    set dateOfBrith(value: string | null) {
+        this.dateOfBirth = value;
+    }
 
     @Column({
         name: 'google_id',
