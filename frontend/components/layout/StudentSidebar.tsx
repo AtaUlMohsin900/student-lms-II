@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
+import Link from "next/dist/client/link";
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     const pathName = usePathname();
@@ -47,13 +48,26 @@ export function StudentMobileHeader() {
                         </Button>
                     </SheetTrigger>
 
-                    <SheetContent side="left" className="w-64 p-0">
+                    <SheetContent side='left' className="w-64 p-0'>
                         <SidebarContent onNavigate={() => set0pen(false)} />
                     </SheetContent>
-
                 </Sheet>
 
-            </div>
-        </header>
+                <Link href="/" className='flex items-center space-x-2 hover:opacity-80 transition-opacity'>
+                    <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-bold">
+                            LearnHub
+                        </span>
+                    </div></Link>
+
+                <div className='flex items-center space-x-2'>
+                    <div className='w-8 h-8 bg-linear-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm'>
+
+                    </div>
+
+                </div>
+
+            </div >
+        </header >
     )
 }
