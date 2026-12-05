@@ -7,16 +7,23 @@ import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import Link from "next/link";
 
+
+
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     const pathname = usePathname();
     const { user, logout } = useAuthStore();
 
-    const links = [
-        { href: "/student/dashboard", label: "Dashboard" },
-        { href: "/student/courses", label: "My Courses" },
-        { href: "/student/assignments", label: "Assignments" },
-        { href: "/student/profile", label: "Profile" },
-    ];
+    const handleLogout = () => {
+        logout();
+        localStorage.removeItem('token');
+        window.location.href = '/'
+
+        return (
+            <div className="flex flex-col h-full">
+
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-col h-full p-4">
