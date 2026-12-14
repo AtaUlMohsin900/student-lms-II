@@ -18,48 +18,25 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         router.push('/');
     };
 
-    return (
-        <div className='flex flex-col h-full p-4'>
-            <Link
-                href="/"
-                onClick={onNavigate}
-                className='flex items-center space-x-2 mb-6 hover:opacity-80 transition-opacity'
-            >
-                <div className='w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center'>
-                    <span className='text-white font-bold'>L</span>
-                </div>
-                <span className='font-bold text-gray-900'>LearnHub</span>
-            </Link>
+   return (
+<div className="flex flex-col h-full">
+<div className="p-6 border-b border-gray-200 shrink-0">
+<Link href='/' className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+<div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+<span className="text-white font-bold text-lg">
+L
+</span>
+</div>
 
-            <div className='mt-auto border-t pt-4'>
-                <div className='flex items-center space-x-2 mb-3'>
-                    <div className='w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm shrink-0'>
-                        {user?.name?.charAt(0).toUpperCase() || "S"}
-                    </div>
-                    <span className='text-sm font-medium text-gray-900 truncate'>
-                        {user?.name}
-                    </span>
-                </div>
-                <p className='text-sm text-gray-500 mb-2'>
-                    Signed in as <span className='font-medium text-gray-900'>{user?.name}</span>
-                </p>
-                <Button
-                    variant='outline'
-                    className='w-full'
-                    onClick={handleLogout}
-                >
-                    Logout
-                </Button>
-            </div>
-        </div>
-    );
-}
+<div>
+<h1 className="font-semibold text-gray-900">LearnHub</h1>
+<p className="text-sm text-gray-500">Student Portal</p>
+</div>
+</Link>
 
-export function StudentSidebar() {
-    return (
-        <div className='hidden lg:block w-64 bg-white border-r border-gray-200 h-screen sticky top-0'>
-            <SidebarContent />
-        </div>
+</div>
+
+</div>
     );
 }
 
