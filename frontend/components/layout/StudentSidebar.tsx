@@ -39,6 +39,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+export function StudentSidebar() {
+  return (
+    <aside className="hidden lg:flex h-screen w-64 shrink-0 sticky top-0 border-r border-gray-200 bg-white">
+      <SidebarContent />
+    </aside>
+  );
+}
+
 export function StudentMobileHeader() {
   const { user } = useAuthStore();
   const [open, setOpen] = useState(false);
