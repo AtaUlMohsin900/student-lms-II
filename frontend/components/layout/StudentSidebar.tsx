@@ -1,6 +1,6 @@
 "use client";
 import { useAuthStore } from "@/features/auth/authStore";
-import { Menu } from "lucide-react";
+import { Menu, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "../ui/button";
@@ -35,6 +35,20 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         </Link>
       </div>
+
+      <div className="p-6 border-b border-gray-200 shrink-0">
+        <div className="flex items-center space-x-2">
+          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+            <User className="w-5 h-5 text-blue-600" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-gray-900 truncate">
+              {user?.name}
+            </p>
+            <p className="text-sm text-gray-500 truncate">{user?.email}</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -46,7 +60,6 @@ export function StudentSidebar() {
     </aside>
   );
 }
-
 export function StudentMobileHeader() {
   const { user } = useAuthStore();
   const [open, setOpen] = useState(false);
