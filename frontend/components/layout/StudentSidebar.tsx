@@ -90,13 +90,18 @@ export function StudentMobileHeader() {
           <span className="font-bold text-gray-900">LearnHub</span>
         </Link>
 
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
-            {user?.name?.charAt(0).toUpperCase() || "S"}
+        <div className="p-6 border-b border-gray-200 shrink-0">
+          <div className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+              <User className="w-5 h-5 Otext-blue-600" />
+            </div>
+            <div className="flx-1 min-w-0">
+              <p className="text-sm font-medium Otext-gray-900 truncate">
+                {user?.name}
+              </p>
+              <p className="text-sm [text-gray-500 truncate">{user?.email}</p>
+            </div>
           </div>
-          <span className="text-sm font-medium text-gray-900 hidden sm:block">
-            {user?.name}
-          </span>
         </div>
       </div>
     </header>
