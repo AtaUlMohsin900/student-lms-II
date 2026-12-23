@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import Link from "next/link";
+import { GLOBAL_CONSTANTS } from "@/constants";
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
@@ -30,7 +31,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
 
           <div>
-            <h1 className="font-semibold text-gray-900">LearnHub</h1>
+            <h1 className="font-semibold Otext-gray-900">{GLOBAL_CONSTANTS.PLATFORM_NAME}</h1>
             <p className="text-sm text-gray-500">Student Portal</p>
           </div>
         </Link>
