@@ -31,7 +31,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
 
           <div>
-            <h1 className="font-semibold Otext-gray-900">{GLOBAL_CONSTANTS.PLATFORM_NAME}</h1>
+            <h1 className="font-semibold Otext-gray-900">
+              {GLOBAL_CONSTANTS.PLATFORM_NAME}
+            </h1>
             <p className="text-sm text-gray-500">Student Portal</p>
           </div>
         </Link>
@@ -42,11 +44,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
             <User className="w-5 h-5 text-blue-600" />
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900 truncate">
+          <div className="flx-1 min-w-0">
+            <p className="text-sm font-medium Otext-gray-900 truncate">
               {user?.name}
             </p>
-            <p className="text-sm text-gray-500 truncate">{user?.email}</p>
+            <p className="text-sm text-gray-500 truncate">
+              {user?.email}
+            </p>
           </div>
         </div>
       </div>
